@@ -255,11 +255,17 @@ p{margin:0 0 12px;max-width:66ch}
 .life-grid img{width:100%;height:100%;object-fit:cover}
 .life-grid figcaption{position:absolute;left:0;bottom:0;background:var(--bg);color:var(--ink);font-size:13px;font-weight:600;padding:4px 8px}
 .w2{grid-column:span 2}.h2{grid-row:span 2}
-.likes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:clamp(24px,3vw,40px)}
-.likes div{border-top:1px solid var(--rule);padding-top:12px}
-.likes p{color:var(--mute);font-size:15.5px;margin:8px 0 0}
-@media (max-width:860px){.life-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(140px,40vw,220px)}.likes{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:480px){.likes{grid-template-columns:minmax(0,1fr)}}
+.likes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3vw,40px) clamp(24px,4vw,56px);margin-top:clamp(28px,3.5vw,48px)}
+.like{border-top:3px solid var(--rule);padding-top:14px}
+.like h3{font-size:22px}
+.stats{list-style:none;margin:14px 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stats li{background:var(--soft);padding:12px 12px 10px}
+.stats b{display:block;font-size:clamp(20px,2.2vw,26px);font-weight:800;font-stretch:112%;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
+.stats span{display:block;font-size:13.5px;color:var(--mute);margin-top:4px;line-height:1.35}
+.like p{font-size:15.5px;margin:0 0 8px}
+.like .why{color:var(--mute)}
+@media (max-width:860px){.life-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(140px,40vw,220px)}.likes{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:480px){.stats{grid-template-columns:minmax(0,1fr)}.stats li{display:flex;align-items:baseline;gap:12px}.stats span{margin:0}}
 </style>
 <section class="band" id="life">
   <div class="wrap">
@@ -272,10 +278,46 @@ p{margin:0 0 12px;max-width:66ch}
       <figure><img src="sea.jpg" alt="Calm open sea with a boat on the horizon" loading="lazy"><figcaption>Out at sea</figcaption></figure>
           </div>
     <div class="likes">
-      <div><h3>Travel and nature</h3><p>Mountains, lakes and open water. Recent trips took me to Hunza Valley and Attabad Lake.</p></div>
-      <div><h3>Fitness</h3><p>Boxing and strength classes, hiking and running, including 20 km at the Riyadh Marathon.</p></div>
-      <div><h3>Football</h3><p>I follow the game closely, especially the World Cup.</p></div>
-      <div><h3>Watches and coffee</h3><p>I enjoy good watches and well-made coffee.</p></div>
+      <article class="like">
+        <h3>Travel and nature</h3>
+        <ul class="stats">
+          <li><b>Hunza</b><span>Latest trip, November 2026</span></li>
+          <li><b>Attabad</b><span>Lake stop on the same trip</span></li>
+          <li><b>2 bases</b><span>Riyadh and Karachi</span></li>
+        </ul>
+        <p>Most recent trip: Hunza Valley in northern Pakistan, with an evening by the fire under a snow peak, coffee at Cafe De Hunza and a stop at Attabad Lake.</p>
+        <p class="why">Why: the mountains are where I switch off from spreadsheets and come back with clearer priorities.</p>
+      </article>
+      <article class="like">
+        <h3>Fitness</h3>
+        <ul class="stats">
+          <li><b>20+ km</b><span>Logged at the Riyadh Marathon 2026</span></li>
+          <li><b>5&ndash;7 pm</b><span>Training window at UFC Gym, Riyadh</span></li>
+          <li><b>9.35 km</b><span>Walk home from the office, on Strava</span></li>
+        </ul>
+        <p>Boxing and strength classes in Riyadh, running and long walks tracked on Strava, and hiking whenever I travel. Recovery is a simple circuit: 10&ndash;15 minutes of heat, 2&ndash;4 minutes of cold.</p>
+        <p class="why">Why: I train for conditioning, not the number on the scale. Consistent inputs beat one heroic session, in the gym and in a finance function.</p>
+      </article>
+      <article class="like">
+        <h3>Football</h3>
+        <ul class="stats">
+          <li><b>48</b><span>Teams at the 2026 World Cup, the first at this size</span></li>
+          <li><b>104</b><span>Matches in that tournament</span></li>
+          <li><b>2034</b><span>Saudi Arabia hosts the World Cup</span></li>
+        </ul>
+        <p>I follow football closely, and the World Cup most of all.</p>
+        <p class="why">Why: the best teams win on shape and discipline as much as talent, which is how I think about building finance teams.</p>
+      </article>
+      <article class="like">
+        <h3>Watches, coffee and food</h3>
+        <ul class="stats">
+          <li><b>Nespresso</b><span>Original Line, my daily coffee in Riyadh</span></li>
+          <li><b>Watches</b><span>Precision you can wear</span></li>
+          <li><b>Food</b><span>Always worth a detour</span></li>
+        </ul>
+        <p>A good watch, a properly made coffee and a meal worth travelling for.</p>
+        <p class="why">Why: they reward the same thing I look for in a financial model: precision, consistency and small details done right.</p>
+      </article>
     </div>
   </div>
 </section>
